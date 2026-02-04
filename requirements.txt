@@ -2,3 +2,4 @@ asgiref
 Django
 python-dotenv
 sqlparse
+dnspython
