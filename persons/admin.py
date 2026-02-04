@@ -520,7 +520,20 @@ class PersonDashboardAdmin(admin.ModelAdmin):
     
     # User cannot add records through the dashboard
     def has_add_permission(self, request):
+        """Nobody can add records via dashboard"""
         return False
+    
+    def has_change_permission(self, request, obj=None):
+        """Allow all staff users to view (but not change) the dashboard"""
+        return request.user.is_staff
+    
+    def has_delete_permission(self, request, obj=None):
+        """Nobody can delete via dashboard"""
+        return False
+    
+    def has_view_permission(self, request, obj=None):
+        """Allow all staff users to view the dashboard"""
+        return request.user.is_staff
     
     def changelist_view(self, request, extra_context=None):
         """
