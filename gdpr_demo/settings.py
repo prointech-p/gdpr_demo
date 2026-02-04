@@ -30,7 +30,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'secret-key-for-development-only')
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [
-    'yourusername.pythonanywhere.com',
+    'prointech.pythonanywhere.com',
     'localhost',
     '127.0.0.1',
 ]
