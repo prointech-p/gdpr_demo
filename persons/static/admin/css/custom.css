@@ -1,0 +1,97 @@
+/* Custom CSS for GDPR Admin Interface */
+
+/* Highlight GDPR consent status */
+.field-consent_given label {
+    font-weight: bold;
+    color: #0066cc;
+}
+
+/* Style for soft-deleted records */
+.deleted-row {
+    background-color: #fff3f3 !important;
+    opacity: 0.7;
+}
+
+.deleted-row td {
+    color: #999 !important;
+}
+
+/* Improve inline forms */
+.inline-related h3 {
+    background: #f8f8f8;
+    padding: 8px;
+    border-radius: 4px;
+    border-left: 4px solid #0066cc;
+}
+
+/* Stats panel in change list */
+.stats-panel {
+    background: #f8f8f8;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border-left: 4px solid #0066cc;
+}
+
+.stats-panel h3 {
+    margin-top: 0;
+    color: #0066cc;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-box {
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+/* GDPR compliance badges */
+.gdpr-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.badge-compliant {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-non-compliant {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-expired {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -125,7 +125,10 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 
-STATICFILES_DIRS = [ os.path.join(BASE_DIR,'static') ]
+# STATICFILES_DIRS = [ os.path.join(BASE_DIR,'static') ]
+STATICFILES_DIRS = [
+    BASE_DIR / "persons" / "static",
+]
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
@@ -134,3 +137,17 @@ SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
+
+
+# Optional: Custom admin site
+from django.contrib import admin
+
+class GDPRAdminSite(admin.AdminSite):
+    site_header = "GDPR Data Management System"
+    site_title = "GDPR Admin"
+    index_title = "Welcome to GDPR-Compliant Personal Data Management"
+
+admin_site = GDPRAdminSite(name='gdpr_admin')
+
+# Replace default admin site
+ADMIN_SITE = 'gdpr_demo.settings.admin_site'

@@ -144,3 +144,10 @@ class Email(models.Model):
     
     def __str__(self):
         return f"{self.email_address} ({self.email_type})"
+
+
+class PersonDashboard(Person): 
+    class Meta:
+        proxy = True # This is a proxy model
+        verbose_name = 'Dashboard'
+        verbose_name_plural = 'Dashboard'

@@ -1,0 +1,127 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block content_title %}
+    <h1>GDPR Data Management Dashboard</h1>
+    <p class="quiet">Last updated: {{ report_date|date:"DATETIME_FORMAT" }}</p>
+{% endblock %}
+
+{% block result_list %}
+    <!-- Section 1: Key statistics cards -->
+    <div class="dashboard-stats" style="margin: 20px 0; display: flex; gap: 20px; flex-wrap: wrap;">
+        <div class="stat-card" style="background: #e8f4fd; padding: 20px; border-radius: 8px; flex: 1; min-width: 150px;">
+            <h3 style="margin-top: 0; color: #417690;">Total Records</h3>
+            <div class="stat-number" style="font-size: 2.5em; font-weight: bold;">{{ stats.total }}</div>
+        </div>
+        <div class="stat-card" style="background: #d4edda; padding: 20px; border-radius: 8px; flex: 1; min-width: 150px;">
+            <h3 style="margin-top: 0; color: #155724;">Valid Consent</h3>
+            <div class="stat-number" style="font-size: 2.5em; font-weight: bold;">{{ stats.with_valid_consent }}</div>
+        </div>
+        <div class="stat-card" style="background: #fff3cd; padding: 20px; border-radius: 8px; flex: 1; min-width: 150px;">
+            <h3 style="margin-top: 0; color: #856404;">Expired Consent</h3>
+            <div class="stat-number" style="font-size: 2.5em; font-weight: bold;">{{ stats.with_expired_consent }}</div>
+        </div>
+        <div class="stat-card" style="background: #f8d7da; padding: 20px; border-radius: 8px; flex: 1; min-width: 150px;">
+            <h3 style="margin-top: 0; color: #721c24;">No Consent</h3>
+            <div class="stat-number" style="font-size: 2.5em; font-weight: bold;">{{ stats.without_consent }}</div>
+        </div>
+    </div>
+
+    <!-- Section 2: Age distribution table -->
+    <h2>Age Distribution</h2>
+    <div class="results" style="margin: 20px 0;">
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th><div class="text"><strong>Age Group</strong></div></th>
+                    <th><div class="text"><strong>Number of Persons</strong></div></th>
+                    <th><div class="text"><strong>Percentage</strong></div></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in age_data %}
+                <tr class="{% cycle 'row1' 'row2' %}">
+                    <td> {{ item.range }} </td>
+                    <td> {{ item.count }} </td>
+                    <td>
+                        <strong>
+                            {% if stats.total > 0 %}
+                                {{ item.count|floatformat:0 }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                        </strong>
+                    </td>
+                </tr>
+                {% endfor %}
+                <!-- Total row -->
+                <tr style="font-weight:bold; border-top:2px solid #DDDDDD;">
+                    <td> Total </td>
+                    <td> {{ stats.total }} </td>
+                    <td> 100% </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 3: Registration timeline chart -->
+    {% if chart_data %}
+    <h2>Registrations Over Time (grouped by {{ chart_period }})</h2>
+    <div class="results">
+        <style>
+        .bar-chart {
+          display: flex;
+          justify-content: space-around;
+          height: 200px;
+          padding-top: 60px;
+          overflow: hidden;
+          border-bottom: 2px solid #eee;
+        }
+        .bar-chart .bar {
+            flex: 100%;
+            align-self: flex-end;
+            margin-right: 2px;
+            position: relative;
+            background-color: #79aec8;
+        }
+        .bar-chart .bar:last-child {
+            margin: 0;
+        }
+        .bar-chart .bar:hover {
+            background-color: #417690;
+        }
+        .bar-chart .bar .bar-tooltip {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-weight: bold;
+            background: #333;
+            color: white;
+            padding: 5px;
+            border-radius: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+        .bar-chart .bar:hover .bar-tooltip {
+            opacity: 0.9;
+        }
+        </style>
+        <div class="bar-chart">
+        {% for x in chart_data %}
+            <div class="bar" style="height:{{x.pct}}%">
+                <div class="bar-tooltip">
+                    {{ x.total }}<br>
+                    {{ x.period|date:"M. d, Y" }}
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}
+
+{% block pagination %}{% endblock %}
